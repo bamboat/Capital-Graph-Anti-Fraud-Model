@@ -1,0 +1,30 @@
+# Python 虚拟环境
+.venv/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# 模型运行输出（每次运行生成时间戳目录）
+outputs/
+
+# Jupyter / IDE
+.ipynb_checkpoints/
+.vscode/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# pip 缓存
+pip-wheel-metadata/
+
+# 大型模型文件（如有）
+*.pth
+*.pkl
+*.joblib

@@ -1,0 +1,58 @@
+资金图谱反诈项目运行说明
+========================
+
+一、推荐环境
+Windows 10/11 64 位
+Python 3.12 64 位
+内存建议 16 GB，最低建议 8 GB
+可用磁盘空间建议 5 GB
+无需独立显卡，默认使用 CPU
+需要联网完成首次依赖安装
+
+二、目录说明
+src：完整模型源代码
+data：比赛原始输入数据（accounts.xlsx、transactions.xlsx、labels.xlsx）
+outputs/final_graphsage_result：已完成运行的最终 GraphSAGE 结果
+docs：技术文档、模型说明、框架图和特征字典
+requirements.txt：Python 依赖及固定版本
+install_env.ps1 / 一键安装环境.bat：环境安装入口
+run_model.ps1 / 一键运行模型.bat：模型运行入口
+
+三、首次运行
+1. 安装 Python 3.12 64 位，并确保安装时勾选 Add Python to PATH。
+2. 双击“一键安装环境.bat”，等待依赖安装完成。
+3. 双击“一键运行模型.bat”，等待主模型、案例生成和时间验证完成。
+4. 程序将自动生成Top20关联账户、5个案例、链路图和研判报告。
+5. 新结果生成在 outputs/run_时间戳 目录。
+
+也可以在 PowerShell 中运行：
+powershell -ExecutionPolicy Bypass -File .\install_env.ps1
+powershell -ExecutionPolicy Bypass -File .\run_model.ps1
+
+四、主要输出
+account_risk_scores.csv：账户风险分、GraphSAGE 概率及账户解释
+metrics.json：OOF ROC-AUC、PR-AUC、Recall@K 等评估指标
+suspicious_paths.csv：遗传算法发现的可疑资金链路
+suspicious_path_edges.csv：链路逐跳交易明细
+feature_importance.csv：特征贡献
+communities.csv：可疑团伙连通分量
+fraud_graph_results.xlsx：便于评审查看的汇总工作簿
+run_summary.md：本次运行摘要
+baseline_comparison.csv：规则、传统模型、GraphSAGE和融合模型对比
+label_leakage_audit.json：标签泄露审计
+top20_related_accounts.csv：高风险账户Top20关联账户
+fund_flow_patterns.csv：资金汇聚、分散、快进快出和多跳模式
+case_studies：5个典型案例和链路图
+judgment_reports：5份辅助研判报告
+temporal_split_metrics.json：诊断性时间切分指标
+
+五、模型说明
+模型以账户表、交易边表和风险标签表为输入，完成数据校验、账户与时序特征构造、
+图结构特征计算、Logistic/RandomForest/HistGradientBoosting/XGBoost/GraphSAGE
+基础学习器训练、Stacking 融合、召回增强、遗传算法链路搜索及行为证据解释。
+受害人标签不作为嫌疑人正样本；全部基础学习器和链路评分均排除嫌疑人或受害人标签派生特征。
+
+六、注意事项
+请保留 data 目录下三个 Excel 文件的英文文件名。
+请勿提交 .venv、__pycache__、pip 缓存或历史调试输出。
+若评审环境禁止联网，可在有网络的同配置电脑上提前安装依赖后再运行。
